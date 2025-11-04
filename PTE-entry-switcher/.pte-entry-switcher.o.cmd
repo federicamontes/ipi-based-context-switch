@@ -1449,9 +1449,11 @@ deps_pte-entry-switcher.o := \
     $(wildcard include/config/SECURITY_APPARMOR) \
   /usr/src/linux-headers-6.14.0-33-generic/include/linux/lsm/bpf.h \
   lib/include/scth.h \
+  pte_entry_switcher.h \
 
 pte-entry-switcher.o: $(deps_pte-entry-switcher.o)
 
 $(deps_pte-entry-switcher.o):
 
 pte-entry-switcher.o: $(wildcard /usr/src/linux-headers-6.14.0-33-generic/tools/objtool/objtool)
+#SYMVER wrap_sys_pte_entry_switch 0x72570a3b

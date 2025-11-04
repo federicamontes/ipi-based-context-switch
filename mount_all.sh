@@ -17,15 +17,16 @@ make clean && make
 cd "$ROOT_DIR/kallsyms_lookup_name_exporter"
 make clean && make
 
+# pte-switcher
+cd "$ROOT_DIR/PTE-entry-switcher"
+make clean
+make
+
 # trap-based-user-context
 cd "$ROOT_DIR/trap-based-user-context"
 make clean
 ./compile.sh
 
-# pte-switcher
-cd "$ROOT_DIR/PTE-entry-switcher"
-make clean
-make
 
 
 echo "[*] Mounting modules..."
@@ -43,14 +44,15 @@ cd "$ROOT_DIR/kallsyms_lookup_name_exporter"
 sudo rmmod kln_exporter 2>/dev/null || true
 sudo insmod kln_exporter.ko
 
+# pte switcher
+cd "$ROOT_DIR/PTE-entry-switcher"
+sudo rmmod the_pte_entry_switcher 2>/dev/null || true
+sudo make mount
+
 # trap-based-user-context
 cd "$ROOT_DIR/trap-based-user-context"
 sudo rmmod trap_based_usercontext 2>/dev/null || true
 sudo insmod trap-based-usercontext.ko
 
-# pte switcher
-cd "$ROOT_DIR/PTE-entry-switcher"
-sudo rmmod the_pte_entry_switcher 2>/dev/null || true
-sudo make mount
 
 echo "[*] All modules built and mounted successfully."

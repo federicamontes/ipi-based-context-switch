@@ -14,7 +14,9 @@ __section(".gnu.linkonce.this_module") = {
 	.arch = MODULE_ARCH_INIT,
 };
 
+KSYMTAB_FUNC(wrap_sys_pte_entry_switch, "", "");
 
+SYMBOL_CRC(wrap_sys_pte_entry_switch, 0x72570a3b, "");
 
 static const struct modversion_info ____versions[]
 __used __section("__versions") = {
@@ -75,4 +77,4 @@ __used __section("__version_ext_names") =
 MODULE_INFO(depends, "");
 
 
-MODULE_INFO(srcversion, "B0675FE2605BCDAF7B052DC");
+MODULE_INFO(srcversion, "8553CD7A09269A5208F3651");

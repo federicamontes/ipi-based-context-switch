@@ -47,6 +47,7 @@
 #include "lib/include/scth.h"
 
 
+#include "pte_entry_switcher.h"
 
 
 MODULE_LICENSE("GPL");
@@ -217,6 +218,13 @@ asmlinkage long sys_pte_entry_switch(unsigned long vaddr, int PTE_index_A, int P
 long sys_pte_entry_switch = (unsigned long) __x64_sys_pte_entry_switch;       
 #else
 #endif
+
+
+long wrap_sys_pte_entry_switch(struct pt_regs *regs) {
+
+	return __x64_sys_pte_entry_switch(regs);
+}
+EXPORT_SYMBOL(wrap_sys_pte_entry_switch);
 
 
 int init_module(void) {
